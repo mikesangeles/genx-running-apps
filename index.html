@@ -3,423 +3,589 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GEN-X RUNNING &mdash; Custom Web Apps for Running Communities</title>
-<meta name="description" content="Launch your own mobile web app (PWA) for your running photography crew, club, or race event with Bib & Selfie AI, Clean Hi-Res Vault, Merch Shop & ₱0/month hosting." />
+<title>GEN-X RUNNING &mdash; Web Apps for Philippine Running Communities</title>
+<meta name="description" content="Mobile-first race registration platforms, AI-powered race photo galleries, and custom web apps for Philippine fun runs, clubs, and photography crews." />
+<link rel="icon" href="./genx-logo.png" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #04131C;
-    --navy: #061B26;
-    --navy-2: #0A2A3B;
-    --border: #134157;
+    --surface: #071E2B;
+    --surface-2: #0B2A3C;
+    --border: #144158;
     --cyan: #5CE1E6;
-    --cyan-deep: #06B6D4;
+    --cyan-soft: rgba(92, 225, 230, 0.12);
+    --green: #34D399;
+    --green-soft: rgba(52, 211, 153, 0.14);
     --text: #F8FAFC;
     --muted: #94A3B8;
-    --green: #22C55E;
-    --amber: #F5B700;
   }
+
+  html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: radial-gradient(circle at top right, rgba(92, 225, 230, 0.14), transparent 44%),
-                radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.12), transparent 46%),
-                var(--bg);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(92, 225, 230, 0.14), transparent 36%),
+      radial-gradient(circle at 12% 92%, rgba(52, 211, 153, 0.10), transparent 38%),
+      var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
     min-height: 100vh;
-    padding: 24px 16px 56px;
   }
 
-  .wrap {
-    max-width: 780px;
+  a { color: inherit; }
+
+  .container {
+    max-width: 1040px;
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    padding: 0 20px;
   }
 
+  /* Header */
+  header {
+    border-bottom: 1px solid rgba(20, 65, 88, 0.65);
+    backdrop-filter: blur(10px);
+    background: rgba(4, 19, 28, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: contain;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--cyan);
+    color: #04131C !important;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800 !important;
+    font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links a.hide-sm { display: none; }
+  }
+
+  /* Hero */
   .hero {
-    background: linear-gradient(135deg, rgba(6, 27, 38, 0.96) 0%, rgba(10, 42, 59, 0.94) 100%);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 26px 24px;
+    padding: 64px 0 44px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 14px;
-    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+    gap: 18px;
   }
 
-  .logo {
-    width: 112px;
-    height: 112px;
+  .hero-logo {
+    width: 96px;
+    height: 96px;
     object-fit: contain;
-    filter: drop-shadow(0 8px 22px rgba(92, 225, 230, 0.25));
+    filter: drop-shadow(0 10px 26px rgba(92, 225, 230, 0.25));
   }
 
   .eyebrow {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    padding: 4px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(92, 225, 230, 0.14);
-    border: 1px solid rgba(92, 225, 230, 0.45);
+    border: 1px solid var(--border);
+    background: var(--cyan-soft);
     color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
   }
 
   .hero h1 {
-    font-size: clamp(22px, 4.5vw, 31px);
+    font-size: clamp(30px, 5vw, 50px);
     font-weight: 900;
-    line-height: 1.18;
+    line-height: 1.1;
     letter-spacing: -0.02em;
+    max-width: 780px;
+  }
+
+  .hero h1 span { color: var(--cyan); }
+
+  .hero p {
+    color: var(--muted);
+    font-size: clamp(15px, 2vw, 18px);
     max-width: 620px;
   }
 
-  .hero p {
-    font-size: 14.5px;
-    color: #CBD5E1;
-    max-width: 600px;
-  }
-
-  .cta-grid {
-    width: 100%;
-    max-width: 520px;
+  .actions {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
   }
 
   .btn {
-    width: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: 13px;
-    padding: 14px 20px;
-    font-size: 15px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 800;
-    cursor: pointer;
     text-decoration: none;
-    border: 1px solid transparent;
-    transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.12s ease, opacity 0.15s ease;
   }
 
-  .btn:active { transform: scale(0.99); }
-  .btn:disabled { opacity: 0.7; cursor: wait; }
-
-  .btn-primary {
-    background: var(--cyan);
-    color: #04131C;
-  }
-
-  .btn-primary:hover { opacity: 0.92; }
-
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-primary { background: var(--cyan); color: #04131C; }
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: var(--border);
+    background: var(--surface-2);
     color: var(--text);
-  }
-
-  .btn-secondary:hover { border-color: var(--cyan); }
-
-  .btn-fb {
-    background: #1877F2;
-    color: #FFFFFF;
-  }
-
-  .btn-fb:hover { opacity: 0.92; }
-
-  .direct-note {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .direct-note a {
-    color: var(--cyan);
-    text-decoration: underline;
-    word-break: break-all;
-  }
-
-  .card {
-    background: var(--navy);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 20px;
+  }
+  .btn-sm { padding: 10px 14px; font-size: 13px; border-radius: 10px; }
+
+  /* Sections */
+  section { padding: 36px 0; }
+
+  .section-head {
     display: flex;
     flex-direction: column;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--cyan);
+  }
+
+  .section-head h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .section-head p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 620px;
+  }
+
+  /* Live Apps Grid */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 760px) {
+    .apps-grid { grid-template-columns: 1fr; }
+  }
+
+  .app-card {
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .app-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .app-tag {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .app-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 10px;
+  }
+
+  .app-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    margin-top: 2px;
+    display: block;
+  }
+
+  .app-card p {
+    color: #CBD5E1;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #CBD5E1;
+  }
+
+  .feature-list li::before {
+    content: "✓";
+    color: var(--cyan);
+    font-weight: 900;
+    margin-right: 8px;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  /* Offers Grid */
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .offers-grid { grid-template-columns: 1fr; }
+  }
+
+  .offer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     gap: 14px;
   }
 
-  .section-head {
+  .offer-price {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .offer-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  .offer-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .offer-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-decoration: none;
+  }
+
+  .offer-link:hover { text-decoration: underline; }
+
+  /* CTA Strip */
+  .cta-box {
+    background: linear-gradient(135deg, #072233 0%, #0B3548 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px 26px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cta-box h2 {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+  }
+
+  .cta-box p {
+    color: #CBD5E1;
+    font-size: 15px;
+    max-width: 560px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(20, 65, 88, 0.65);
+    margin-top: 48px;
+    padding: 28px 0 40px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .footer-inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-  }
-
-  .section-head h2 {
-    font-size: 17px;
-    font-weight: 800;
-  }
-
-  .promo-pill {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(34, 197, 94, 0.15);
-    border: 1px solid rgba(34, 197, 94, 0.45);
-    color: #86EFAC;
-  }
-
-  .pkg-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 14px;
   }
 
-  .pkg {
-    background: rgba(4, 19, 28, 0.72);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
+  .footer-links {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 
-  .pkg.pro {
-    border-color: var(--cyan);
-    background: linear-gradient(180deg, rgba(92, 225, 230, 0.09) 0%, rgba(4, 19, 28, 0.85) 45%);
-  }
-
-  .pkg-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .pkg-name {
-    font-size: 16px;
-    font-weight: 800;
-  }
-
-  .pkg-tag {
-    font-size: 10.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--cyan);
-    color: #04131C;
-  }
-
-  .pkg-tag.sub {
-    background: rgba(255, 255, 255, 0.08);
-    color: #CBD5E1;
-  }
-
-  .price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 9px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .price {
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--cyan);
-    letter-spacing: -0.02em;
-  }
-
-  .reg {
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: line-through;
-  }
-
-  .pkg ul {
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 13px;
-    color: #E2E8F0;
-  }
-
-  .highlights {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px;
-  }
-
-  .hl {
-    background: rgba(4, 19, 28, 0.72);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-
-  .hl strong {
-    display: block;
-    font-size: 13.5px;
-    color: var(--cyan);
-    margin-bottom: 3px;
-  }
-
-  .hl span {
-    font-size: 12.5px;
-    color: #CBD5E1;
-  }
-
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding-top: 6px;
-  }
-
-  footer a {
-    color: var(--cyan);
+  .footer-links a {
     text-decoration: none;
+    color: #CBD5E1;
   }
+
+  .footer-links a:hover { color: var(--cyan); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <img class="logo" src="./genx-logo.png" alt="GEN-X RUNNING" />
-    <span class="eyebrow">GEN-X RUNNING &middot; Custom Web Apps for Running Communities</span>
-    <h1>Launch Your Own Race Photo, Merch &amp; Running Hub App</h1>
-    <p>Instant Bib # &amp; Private Selfie AI search, watermarked free previews + Clean Hi-Res Vault, Merch Shop, Race Calendar &amp; Multi-Photographer Portal &mdash; running on <strong>&#8369;0/month</strong> free cloud tiers.</p>
 
-    <div class="cta-grid">
-      <button type="button" id="dl-pdf" class="btn btn-primary">
-        Download Proposal &amp; Rate Card (.PDF &middot; 2 Pages)
-      </button>
-      <a class="btn btn-secondary" href="https://bicolanorunner.genxrunning.com" target="_blank" rel="noopener">
-        Try Live Case Study: Team Bicolano Runner &rarr;
-      </a>
-      <a class="btn btn-fb" href="https://www.facebook.com/RunStrumVlog" target="_blank" rel="noopener">
-        Message GEN-X RUNNING on Facebook
-      </a>
+<header>
+  <div class="container nav">
+    <a class="brand" href="https://genxrunning.com">
+      <img src="./genx-logo.png" alt="GEN-X RUNNING" />
+      <span>GEN-X RUNNING</span>
+    </a>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#apps">Live Apps</a>
+      <a class="hide-sm" href="#offers">Offers</a>
+      <a class="hide-sm" href="#contact">Contact</a>
+      <a class="nav-cta" href="https://reg.genxrunning.com/onboard" target="_blank" rel="noopener">Launch a Race</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img class="hero-logo" src="./genx-logo.png" alt="GEN-X RUNNING Logo" />
+    <span class="eyebrow">Built in the Philippines &bull; Mobile-First PWAs</span>
+    <h1>Simple, Powerful Apps for <span>Running Communities</span></h1>
+    <p>
+      We build fast, mobile-first web apps for Philippine race organizers, running clubs, and race photography crews — with Direct GCash payments and zero heavy app-store downloads.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#apps">Explore Live Apps</a>
+      <a class="btn btn-secondary" href="#offers">See What We Offer</a>
     </div>
+  </section>
 
-    <div class="direct-note">
-      Direct PDF link: <a href="./GEN-X_Running_App_Proposal_and_Rate_Card.pdf" download="GEN-X_Running_App_Proposal_and_Rate_Card.pdf">GEN-X_Running_App_Proposal_and_Rate_Card.pdf</a>
-    </div>
-  </header>
-
-  <section class="card">
+  <!-- 2 Live Apps -->
+  <section id="apps">
     <div class="section-head">
-      <h2>Founding Client Packages (One-Time Setup)</h2>
-      <span class="promo-pill">First 5 Crews Only</span>
+      <span class="section-label">Live Portfolio</span>
+      <h2>Our 2 Live Apps</h2>
+      <p>Built, running in production, and actively used by Philippine runners and organizers.</p>
     </div>
 
-    <div class="pkg-grid">
-      <div class="pkg">
-        <div class="pkg-top">
-          <span class="pkg-name">Starter Package</span>
-          <span class="pkg-tag sub">5&ndash;7 Business Days</span>
+    <div class="apps-grid">
+      <!-- App 1: GenX-Racereg -->
+      <article class="app-card">
+        <div>
+          <div class="app-top">
+            <span class="status-pill"><span class="status-dot"></span>Live</span>
+            <span class="app-tag">Race Registration</span>
+          </div>
+          <h3>GenX-Racereg</h3>
+          <span class="app-url">reg.genxrunning.com</span>
+          <p>
+            End-to-end online registration and race-day platform replacing Google Forms and manual GCash tracking.
+          </p>
+          <ul class="feature-list">
+            <li>Direct GCash payments (0% payment gateway fee)</li>
+            <li>Live slot &amp; singlet caps, 10+1 promos &amp; discounts</li>
+            <li>Instant QR Race Pass + branded &ldquo;I&rsquo;m Running!&rdquo; cards</li>
+            <li>Dedicated /scan Crew PIN kit scanner &amp; finish-line timer</li>
+            <li>Race results, finisher cards &amp; event photo links</li>
+          </ul>
         </div>
-        <div class="price-row">
-          <span class="price">&#8369;8,500</span>
-          <span class="reg">&#8369;12,000</span>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://reg.genxrunning.com" target="_blank" rel="noopener">Open Live App</a>
+          <a class="btn btn-secondary btn-sm" href="https://racereg.genxrunning.com" target="_blank" rel="noopener">Organizer Pitch &amp; Rates</a>
         </div>
-        <ul>
-          <li>Full rebrand (logo, banner, colors, slogan, crew &amp; initial merch)</li>
-          <li>Free browser Bib OCR + Post-Upload Editor + Private Selfie AI</li>
-          <li>Guided 20-min Zoom/Meet setup on <strong>your own</strong> free Supabase &amp; Vercel accounts</li>
-          <li>2 branding revision rounds + 14-day bug-fix warranty</li>
-        </ul>
+      </article>
+
+      <!-- App 2: Bicolano Runner -->
+      <article class="app-card">
+        <div>
+          <div class="app-top">
+            <span class="status-pill"><span class="status-dot"></span>Live</span>
+            <span class="app-tag">Photography &amp; Club App</span>
+          </div>
+          <h3>Team Bicolano Runner</h3>
+          <span class="app-url">bicolanorunner.genxrunning.com</span>
+          <p>
+            Custom mobile web app for a running photography crew and community — uniting race photos, merch, and events in one place.
+          </p>
+          <ul class="feature-list">
+            <li>Race photo gallery powered by Cloudflare R2 (zero egress)</li>
+            <li>AI-assisted bib number &amp; selfie photo search</li>
+            <li>Watermarked previews + clean Hi-Res unlock vault</li>
+            <li>Multi-photographer portal &amp; event watermarks</li>
+            <li>Built-in official merch shop &amp; order tracking</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://bicolanorunner.genxrunning.com" target="_blank" rel="noopener">Open Live App</a>
+          <a class="btn btn-secondary btn-sm" href="./photos/">Photographer App Pitch</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section id="offers">
+    <div class="section-head">
+      <span class="section-label">What We Offer</span>
+      <h2>Solutions Built for Race Day</h2>
+      <p>Pick a ready-to-launch platform or have us tailor an app for your community.</p>
+    </div>
+
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div>
+          <span class="offer-price">&#8369;0 Setup &bull; &#8369;30 / Runner</span>
+          <h3>Race Registration Platform</h3>
+          <p>
+            Launch a branded registration page in minutes with Direct GCash, QR Race Passes, Crew PIN kit claiming, server-synced timing, and official results.
+          </p>
+        </div>
+        <a class="offer-link" href="https://racereg.genxrunning.com" target="_blank" rel="noopener">View Organizer Offer &rarr;</a>
       </div>
 
-      <div class="pkg pro">
-        <div class="pkg-top">
-          <span class="pkg-name">Pro Package</span>
-          <span class="pkg-tag">Most Popular</span>
+      <div class="offer-card">
+        <div>
+          <span class="offer-price">Custom Build</span>
+          <h3>Photography &amp; Club Web Apps</h3>
+          <p>
+            Your own branded PWA for race photos, bib &amp; selfie search, clean Hi-Res unlocks, club calendars, and merchandise — hosted fast with low ongoing cost.
+          </p>
         </div>
-        <div class="price-row">
-          <span class="price">&#8369;15,900</span>
-          <span class="reg">&#8369;22,000</span>
+        <a class="offer-link" href="./photos/">View Photography Pitch &amp; Rates &rarr;</a>
+      </div>
+
+      <div class="offer-card">
+        <div>
+          <span class="offer-price">On Request</span>
+          <h3>Custom Running Tools</h3>
+          <p>
+            Need a microsite for a race series, sponsor portal, QR event check-in, or community leaderboard? Tell us what you need and we&rsquo;ll build it.
+          </p>
         </div>
-        <ul>
-          <li><strong>Everything in Starter</strong>, plus full launch upgrade:</li>
-          <li>Custom domain connection (<code>.com</code> / <code>.ph</code>)</li>
-          <li>Upgraded <strong>Gemini Vision AI Bib OCR</strong> setup + studio merch photo cleanup</li>
-          <li>Branded <strong>Admin &amp; User Guide PDF</strong> + <strong>26s Vertical Reels Teaser Video</strong></li>
-        </ul>
+        <a class="offer-link" href="mailto:hello@genxrunning.com?subject=GEN-X%20RUNNING%20Project%20Inquiry">Request a Quote &rarr;</a>
       </div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="section-head">
-      <h2>Built for Philippine Running Communities</h2>
-    </div>
-    <div class="highlights">
-      <div class="hl">
-        <strong>&#8369;0/Month Hosting</strong>
-        <span>Runs on free Vercel &amp; Supabase tiers with 100% client account ownership.</span>
-      </div>
-      <div class="hl">
-        <strong>0% Payment Gateway Fees</strong>
-        <span>Hybrid GCash QR system: direct tips to photogs, Hi-Res &amp; merch to Team GCash.</span>
-      </div>
-      <div class="hl">
-        <strong>Zero Login for Runners</strong>
-        <span>Works on Android &amp; iPhone via &ldquo;Add to Home Screen&rdquo; &mdash; no App Store fees.</span>
+  <!-- Contact CTA -->
+  <section id="contact">
+    <div class="cta-box">
+      <h2>Planning a Race or Launching a Running Crew App?</h2>
+      <p>
+        Message us on Facebook or send an email — we&rsquo;ll happily share a live demo tailored to your event or community.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.facebook.com/RunStrumVlog" target="_blank" rel="noopener">Message fb.com/RunStrumVlog</a>
+        <a class="btn btn-secondary" href="mailto:hello@genxrunning.com">hello@genxrunning.com</a>
       </div>
     </div>
   </section>
+</main>
 
-  <footer>
-    GEN-X RUNNING &middot; Custom Web Apps for Running Communities &middot;
-    <a href="https://www.facebook.com/RunStrumVlog" target="_blank" rel="noopener">fb.com/RunStrumVlog</a>
-  </footer>
-</div>
+<footer>
+  <div class="container footer-inner">
+    <div>&copy; 2026 GEN-X RUNNING &bull; All rights reserved</div>
+    <div class="footer-links">
+      <a href="https://reg.genxrunning.com" target="_blank" rel="noopener">GenX-Racereg</a>
+      <a href="https://racereg.genxrunning.com" target="_blank" rel="noopener">Organizer Offer</a>
+      <a href="https://bicolanorunner.genxrunning.com" target="_blank" rel="noopener">Bicolano Runner</a>
+      <a href="./photos/">Photography Pitch</a>
+      <a href="mailto:hello@genxrunning.com">hello@genxrunning.com</a>
+    </div>
+  </div>
+</footer>
 
-<script>
-  document.getElementById("dl-pdf").addEventListener("click", async function () {
-    const btn = this;
-    const orig = btn.textContent;
-    const url = "./GEN-X_Running_App_Proposal_and_Rate_Card.pdf";
-    const name = "GEN-X_Running_App_Proposal_and_Rate_Card.pdf";
-    btn.disabled = true;
-    btn.textContent = "Downloading Proposal PDF...";
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const blob = await res.blob();
-      const objUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = objUrl;
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
-    } catch {
-      window.open(url, "_blank");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = orig;
-    }
-  });
-</script>
 </body>
 </html>
