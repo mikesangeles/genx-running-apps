@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEN-X RUNNING &mdash; Custom Web Apps for Running Communities</title>
+<meta name="description" content="Launch your own mobile web app (PWA) for your running photography crew, club, or race event with Bib & Selfie AI, Clean Hi-Res Vault, Merch Shop & ₱0/month hosting." />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #04131C;
+    --navy: #061B26;
+    --navy-2: #0A2A3B;
+    --border: #134157;
+    --cyan: #5CE1E6;
+    --cyan-deep: #06B6D4;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --green: #22C55E;
+    --amber: #F5B700;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top right, rgba(92, 225, 230, 0.14), transparent 44%),
+                radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.12), transparent 46%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 24px 16px 56px;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(6, 27, 38, 0.96) 0%, rgba(10, 42, 59, 0.94) 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+  }
+
+  .logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 22px rgba(92, 225, 230, 0.25));
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(92, 225, 230, 0.14);
+    border: 1px solid rgba(92, 225, 230, 0.45);
+    color: var(--cyan);
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 4.5vw, 31px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    max-width: 620px;
+  }
+
+  .hero p {
+    font-size: 14.5px;
+    color: #CBD5E1;
+    max-width: 600px;
+  }
+
+  .cta-grid {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 13px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:active { transform: scale(0.99); }
+  .btn:disabled { opacity: 0.7; cursor: wait; }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: #04131C;
+  }
+
+  .btn-primary:hover { opacity: 0.92; }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover { border-color: var(--cyan); }
+
+  .btn-fb {
+    background: #1877F2;
+    color: #FFFFFF;
+  }
+
+  .btn-fb:hover { opacity: 0.92; }
+
+  .direct-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .direct-note a {
+    color: var(--cyan);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+
+  .card {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .section-head h2 {
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .promo-pill {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #86EFAC;
+  }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .pkg {
+    background: rgba(4, 19, 28, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pkg.pro {
+    border-color: var(--cyan);
+    background: linear-gradient(180deg, rgba(92, 225, 230, 0.09) 0%, rgba(4, 19, 28, 0.85) 45%);
+  }
+
+  .pkg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pkg-name {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .pkg-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04131C;
+  }
+
+  .pkg-tag.sub {
+    background: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .price {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--cyan);
+    letter-spacing: -0.02em;
+  }
+
+  .reg {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .pkg ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: #E2E8F0;
+  }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+
+  .hl {
+    background: rgba(4, 19, 28, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .hl strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--cyan);
+    margin-bottom: 3px;
+  }
+
+  .hl span {
+    font-size: 12.5px;
+    color: #CBD5E1;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 6px;
+  }
+
+  footer a {
+    color: var(--cyan);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="text-align:left;"><a href="https://genxrunning.com" style="color:#5CE1E6;text-decoration:none;font-size:13px;font-weight:700;">&larr; Back to GEN-X RUNNING</a></div>
+  <header class="hero">
+    <img class="logo" src="../genx-logo.png" alt="GEN-X RUNNING" />
+    <span class="eyebrow">GEN-X RUNNING &middot; Custom Web Apps for Running Communities</span>
+    <h1>Launch Your Own Race Photo, Merch &amp; Running Hub App</h1>
+    <p>Instant Bib # &amp; Private Selfie AI search, watermarked free previews + Clean Hi-Res Vault, Merch Shop, Race Calendar &amp; Multi-Photographer Portal &mdash; running on <strong>&#8369;0/month</strong> free cloud tiers.</p>
+
+    <div class="cta-grid">
+      <button type="button" id="dl-pdf" class="btn btn-primary">
+        Download Proposal &amp; Rate Card (.PDF &middot; 2 Pages)
+      </button>
+      <a class="btn btn-secondary" href="https://bicolanorunner.genxrunning.com" target="_blank" rel="noopener">
+        Try Live Case Study: Team Bicolano Runner &rarr;
+      </a>
+      <a class="btn btn-fb" href="https://www.facebook.com/RunStrumVlog" target="_blank" rel="noopener">
+        Message GEN-X RUNNING on Facebook
+      </a>
+    </div>
+
+    <div class="direct-note">
+      Direct PDF link: <a href="../GEN-X_Running_App_Proposal_and_Rate_Card.pdf" download="GEN-X_Running_App_Proposal_and_Rate_Card.pdf">GEN-X_Running_App_Proposal_and_Rate_Card.pdf</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>Founding Client Packages (One-Time Setup)</h2>
+      <span class="promo-pill">First 5 Crews Only</span>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <div class="pkg-top">
+          <span class="pkg-name">Starter Package</span>
+          <span class="pkg-tag sub">5&ndash;7 Business Days</span>
+        </div>
+        <div class="price-row">
+          <span class="price">&#8369;8,500</span>
+          <span class="reg">&#8369;12,000</span>
+        </div>
+        <ul>
+          <li>Full rebrand (logo, banner, colors, slogan, crew &amp; initial merch)</li>
+          <li>Free browser Bib OCR + Post-Upload Editor + Private Selfie AI</li>
+          <li>Guided 20-min Zoom/Meet setup on <strong>your own</strong> free Supabase &amp; Vercel accounts</li>
+          <li>2 branding revision rounds + 14-day bug-fix warranty</li>
+        </ul>
+      </div>
+
+      <div class="pkg pro">
+        <div class="pkg-top">
+          <span class="pkg-name">Pro Package</span>
+          <span class="pkg-tag">Most Popular</span>
+        </div>
+        <div class="price-row">
+          <span class="price">&#8369;15,900</span>
+          <span class="reg">&#8369;22,000</span>
+        </div>
+        <ul>
+          <li><strong>Everything in Starter</strong>, plus full launch upgrade:</li>
+          <li>Custom domain connection (<code>.com</code> / <code>.ph</code>)</li>
+          <li>Upgraded <strong>Gemini Vision AI Bib OCR</strong> setup + studio merch photo cleanup</li>
+          <li>Branded <strong>Admin &amp; User Guide PDF</strong> + <strong>26s Vertical Reels Teaser Video</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>Built for Philippine Running Communities</h2>
+    </div>
+    <div class="highlights">
+      <div class="hl">
+        <strong>&#8369;0/Month Hosting</strong>
+        <span>Runs on free Vercel &amp; Supabase tiers with 100% client account ownership.</span>
+      </div>
+      <div class="hl">
+        <strong>0% Payment Gateway Fees</strong>
+        <span>Hybrid GCash QR system: direct tips to photogs, Hi-Res &amp; merch to Team GCash.</span>
+      </div>
+      <div class="hl">
+        <strong>Zero Login for Runners</strong>
+        <span>Works on Android &amp; iPhone via &ldquo;Add to Home Screen&rdquo; &mdash; no App Store fees.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    GEN-X RUNNING &middot; Custom Web Apps for Running Communities &middot;
+    <a href="https://www.facebook.com/RunStrumVlog" target="_blank" rel="noopener">fb.com/RunStrumVlog</a>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("dl-pdf").addEventListener("click", async function () {
+    const btn = this;
+    const orig = btn.textContent;
+    const url = "../GEN-X_Running_App_Proposal_and_Rate_Card.pdf";
+    const name = "GEN-X_Running_App_Proposal_and_Rate_Card.pdf";
+    btn.disabled = true;
+    btn.textContent = "Downloading Proposal PDF...";
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
+    } catch {
+      window.open(url, "_blank");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+</script>
+</body>
+</html>
